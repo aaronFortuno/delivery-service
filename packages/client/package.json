@@ -1,0 +1,22 @@
+{
+  "name": "@delivery/client",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@delivery/shared": "*",
+    "@types/leaflet": "^1.9.21",
+    "@types/three": "^0.183.1",
+    "leaflet": "^1.9.4",
+    "socket.io-client": "^4.8.3",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vite": "^6.2.0"
+  }
+}
