@@ -1,9 +1,11 @@
 import { io, Socket } from 'socket.io-client';
 import type { ClientEvents, ServerEvents } from '@delivery/shared';
 
+// In production (GitHub Pages), connect to the Render server
+// In development, connect to localhost
 const SERVER_URL = window.location.hostname === 'localhost'
   ? 'http://localhost:3002'
-  : window.location.origin;
+  : 'https://delivery-service-server.onrender.com';
 
 let socket: Socket<ServerEvents, ClientEvents> | null = null;
 

@@ -1,10 +1,9 @@
 import type { MapBundle } from '@delivery/shared';
 
-const API_BASE = '/api';
+const API_BASE = window.location.hostname === 'localhost'
+  ? '/api'
+  : 'https://delivery-service-server.onrender.com/api';
 
-/**
- * Fetch the processed map bundle from the server.
- */
 export async function loadMapBundle(
   lat: number,
   lon: number,
@@ -16,9 +15,6 @@ export async function loadMapBundle(
   return res.json();
 }
 
-/**
- * Fetch the raw collision bitmap from the server.
- */
 export async function loadCollisionGrid(
   lat: number,
   lon: number,
@@ -31,9 +27,6 @@ export async function loadCollisionGrid(
   return new Uint8Array(buffer);
 }
 
-/**
- * Fetch the elevation grid from the server.
- */
 export async function loadElevationGrid(
   lat: number,
   lon: number,
