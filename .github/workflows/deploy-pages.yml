@@ -22,8 +22,12 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
-      - run: npm run build -w packages/shared
-      - run: npm run build -w packages/client
+      - name: Build shared package
+        run: npm run build -w packages/shared
+      - name: Verify shared dist exists
+        run: ls -la packages/shared/dist/
+      - name: Build client
+        run: npm run build -w packages/client
       - uses: actions/upload-pages-artifact@v3
         with:
           path: packages/client/dist
